@@ -26,7 +26,7 @@ def test_fixture_provider_contains_st_risk_and_low_liquidity_samples():
 
     assert all(stock.trade_date == TEST_TRADE_DATE for stock in stocks)
     assert any(stock.name == "ST风险样例" and stock.is_st for stock in stocks)
-    assert any(stock.name == "低流动样例" and stock.turnover < 1 for stock in stocks)
+    assert any(stock.name == "低流动样例" and 1_000_000 <= stock.turnover < 50_000_000 for stock in stocks)
 
 
 @pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
